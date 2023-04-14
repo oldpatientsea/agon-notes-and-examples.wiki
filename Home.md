@@ -28,6 +28,7 @@ Instructions
 Next need CRC if going to use flash tool
 
 TODO add details of flash tool
+https://github.com/envenomator/agon-flash
 TODO add CRC instructions
 TODO tidy formatting, flesh out instructions
 TODO add table of versions, compatability, CRCs
