@@ -1,5 +1,52 @@
 Scratch pad for fleshing out topics before moving to markdown files.
 
+"I've been thinking that it would be advantageous to get a structured environment for application development, especially gaming, both from a team, as well as tools, perspective. While a non-gamer myself, it is important to acknowledge that the vast majority of these systems will end up playing games and the quicker, and better, support there is, the more exponential the uptake will be." (JVZ, Facebook)
+
+## Developing on the AgonLight and AgonLight2 Itself
+
+### BASIC
+
+Inline Chapters 1-4 of Z80 basic
+Add sections for things that are not implemented in source but have been added by Dean.
+
+### BASIC with Inline Assembler
+
+The old school way. Add quick overview and example.
+
+### Forth
+
+Add links.
+
+## Developing for the AgonLight and AgonLight2 on a Second Computer
+
+### Tools
+
+#### All Platforms
+
+##### ESP32
+Arduino
+Visual Studio Code (Is this possible? If so how?)
+Other?
+
+##### eZ80
+ZDS 
+
+
+#### Windows Specific
+
+#### Mac Specific
+
+#### Linux Specific
+ZDS works on Wine (tested with Debian stable)
+USB debug cable does not work but ethernet one does.
+
+
+
+
+
+
+
+
 ## Building Bins
 
 ### Requirements
@@ -25,6 +72,17 @@ Instructions
     Use hex2bin to convert the hex file to a bin file
     Rename the bin file NAME.bin
 
+ linux cmd to convert the .hex file to binary: 'objcopy -I ihex BBC\ Basic.hex -O binary bbcbasic.bin'.
+ 
+  objcopy executable itself is from the binutils package
+  
+  
+  For those who are assembling bbcbasic.bin from source; clone the BBC Basic and MOS repositories locally. Then copy the latest 'mos_api.inc' over from the MOS repository to the BBC Basic repo, open the 'BBC Basic.zdsproj' project file in ZDS studio and hit 'Rebuild all' from the 'Build' menu.
+Then from the resulting Debug directory, I issue this linux cmd to convert the .hex file to binary: 'objcopy -I ihex BBC\ Basic.hex -O binary bbcbasic.bin'.
+The result can be copied to the SD card and LOADed from the MOS command line.
+The objcopy executable itself is from the binutils package, that you might need to install beforehand, depending on your distro.
+
+
 Next need CRC if going to use flash tool
 
 TODO add details of flash tool
@@ -32,3 +90,5 @@ https://github.com/envenomator/agon-flash
 TODO add CRC instructions
 TODO tidy formatting, flesh out instructions
 TODO add table of versions, compatability, CRCs
+
+TODO ADD DETAILS OF TOOL TO SEND FILES VIA SERIAL
