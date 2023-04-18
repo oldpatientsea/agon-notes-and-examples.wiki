@@ -116,3 +116,24 @@ https://github.com/S0urceror/AgonElectronHAL
 https://github.com/S0urceror/AgonElectronFlash?fbclid=IwAR3k3OkEDFjt452q1rlz0aMOxdf0snN4l1wtrq-GUBXc_B0fPVtxWRBH6Oc
 https://github.com/S0urceror/agon-zdi-load?fbclid=IwAR3IJbxKdWkzzAHVvFGhlZJH-eq7kc38eWb5LPdtlShOcV6ndcJeMhDK5FA
 * flashtool
+
+
+I just want a solution to push C compiled .bin files from my PC to test on the Agon. A remote debugger eventually might be nice.
+There are two solutions that currently help you do this, both sending Intel Hex codes over serial to the ez80 memory for direct execution; mine (agon-hexload utility) or the solution from S0urceror (AgonElectroHAL). You'd need to bin2hex your program to Intel hex format and blast it over the serial, or if you are using a compiler/assembler that outputs Intel hex codes (like the one from Zilog) than the bin2hex step can be skipped.
+
+You can indeed use the GPIO serial with an FTDI convertor. If you're willing to patch the VDP (using my patch-script in the repo), you can use the serial interface over the USB-C without any FTDI convertor. I use this all the time to send my assembly / C code to Agon, saves me a lot of time.
+
+If you bin2hex your sprites/bitmaps (or use objcopy), there will be no load address set to the Intel hex file. agon-hexload will then just transfer all data to 0x40000 by default. If you give it a filename as option, it will dump it to the file immediately after reception. That's how I transfer my content to the SD card without swaps, regardless of the type of content
+
+
+
+
+
+https://github.com/envenomator/Agon/tree/master/Libraries
+https://github.com/schur/Agon-Light-Assembly
+https://github.com/james7780/AgonLightEmuSDL
+https://github.com/avalonbits/agon/tree/main/asm
+
+Keyboard -
+
+https://github.com/No0ne/ps2x2pico
