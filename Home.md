@@ -41,6 +41,20 @@ ZDS works on Wine (tested with Debian stable)
 USB debug cable does not work but ethernet one does.
 
 
+### Libraries
+
+I'm using the Zilog Developer Studio (ZDS) on a Win10 currently. That's were the defines.h is included from, some small macros and typedefs, I'll send it to you separately
+
+    And you can download the Agon-master project as a whole.
+
+    Like
+
+
+
+Updated my MOS interface library, which now provides all MOS 1.03 API calls as a C function. It also provides C access to the various MOS sysvar variables. The VDP interface library has also been updated for VDP 1.03
+
+https://github.com/envenomator/Agon/tree/master/Libraries 
+
 
 
 
@@ -92,3 +106,13 @@ TODO tidy formatting, flesh out instructions
 TODO add table of versions, compatability, CRCs
 
 TODO ADD DETAILS OF TOOL TO SEND FILES VIA SERIAL
+
+
+Flashing
+
+*cables
+* pin headers
+https://github.com/S0urceror/AgonElectronHAL
+https://github.com/S0urceror/AgonElectronFlash?fbclid=IwAR3k3OkEDFjt452q1rlz0aMOxdf0snN4l1wtrq-GUBXc_B0fPVtxWRBH6Oc
+https://github.com/S0urceror/agon-zdi-load?fbclid=IwAR3IJbxKdWkzzAHVvFGhlZJH-eq7kc38eWb5LPdtlShOcV6ndcJeMhDK5FA
+* flashtool
